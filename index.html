@@ -47,8 +47,9 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:blo
 /* Destaques de favoritos e jogos zerados */
 .card.card-zerado{border:2px solid #d6a52b!important;box-shadow:0 0 0 1px rgba(255,204,72,.25),0 0 18px rgba(214,165,43,.28)!important}
 .card.card-zerado:hover{border-color:#ffda72!important;box-shadow:0 0 0 2px rgba(255,218,114,.35),0 0 25px rgba(214,165,43,.42)!important}
-.trophy-cover{position:absolute;right:8px;top:36px;z-index:4;display:flex;align-items:center;gap:5px;padding:7px 9px;border:1px solid #f4c34e;border-radius:7px;background:linear-gradient(135deg,rgba(83,55,5,.96),rgba(174,125,17,.96));color:#fff2bf;font-size:11px;font-weight:900;letter-spacing:.5px;box-shadow:0 3px 12px rgba(0,0,0,.55)}
-.trophy-cover{font-size:17px}.trophy-cover span{font-size:10px}
+.trophy-bottom{display:flex;justify-content:flex-end;margin-top:6px;margin-bottom:3px}
+.trophy-bottom .trophy-cover{position:static;display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border:1px solid #f4c34e;border-radius:6px;background:linear-gradient(135deg,rgba(83,55,5,.96),rgba(174,125,17,.96));color:#fff2bf;font-size:15px;font-weight:900;letter-spacing:.4px;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.trophy-bottom .trophy-cover span{font-size:9px}
 .fav{float:right!important;font-size:21px!important;line-height:1!important;font-weight:900!important;margin-top:-5px;padding:2px 5px!important;color:#8fa4c4!important;text-shadow:0 1px 4px rgba(0,0,0,.65)}
 .fav.on{color:#ff3e68!important;font-size:25px!important;text-shadow:0 0 9px rgba(255,62,104,.45)}
 .stars .star{font-size:16px;color:#425a7d}.stars .star.on{color:#ffc94d;text-shadow:0 0 5px rgba(255,201,77,.25)}
@@ -153,7 +154,7 @@ function render(){
  $("grid").innerHTML=list.map(g=>{
    const zerado=Number(g.zerado)===1;
    const nota=Math.max(0,Math.min(5,Number(g.nota)||0));
-   return `<div class="card ${zerado?"card-zerado":""}"><div class="cover"><div class="platform">◉ ${esc(g.plataforma||"PS4")}</div>${zerado?'<div class="trophy-cover" title="Jogo zerado">🏆 <span>ZERADO</span></div>':''}${g.capa_url?`<img src="${esc(g.capa_url)}" alt="${esc(g.nome)}">`:`<div class="placeholder"><span class="big">${ICONS[g.categoria]||"🎮"}</span>CAPA DO JOGO</div>`}</div><div class="card-body"><div class="category">${esc(g.categoria)}</div><h3>${esc(g.nome)}</h3><div class="meta">${g.ano||"Ano não informado"}</div><div class="stars" aria-label="Avaliação ${nota} de 5">${[1,2,3,4,5].map(n=>`<span class="star ${n<=nota?"on":""}">★</span>`).join("")}</div><div class="status ${Number(g.jogado)?"played":"notplayed"}">${Number(g.jogado)?"✓ JOGADO":"◷ NÃO JOGADO"}<span class="fav ${Number(g.favorito)?"on":""}" title="${Number(g.favorito)?"Favorito":"Não favorito"}">${Number(g.favorito)?"♥":"♡"}</span></div></div></div>`;
+   return `<div class="card ${zerado?"card-zerado":""}"><div class="cover"><div class="platform">◉ ${esc(g.plataforma||"PS4")}</div>${g.capa_url?`<img src="${esc(g.capa_url)}" alt="${esc(g.nome)}">`:`<div class="placeholder"><span class="big">${ICONS[g.categoria]||"🎮"}</span>CAPA DO JOGO</div>`}</div><div class="card-body"><div class="category">${esc(g.categoria)}</div><h3>${esc(g.nome)}</h3><div class="meta">${g.ano||"Ano não informado"}</div><div class="stars" aria-label="Avaliação ${nota} de 5">${[1,2,3,4,5].map(n=>`<span class="star ${n<=nota?"on":""}">★</span>`).join("")}</div>${zerado?'<div class="trophy-bottom"><div class="trophy-cover" title="Jogo zerado">🏆 <span>ZERADO</span></div></div>':''}<div class="status ${Number(g.jogado)?"played":"notplayed"}">${Number(g.jogado)?"✓ JOGADO":"◷ NÃO JOGADO"}<span class="fav ${Number(g.favorito)?"on":""}" title="${Number(g.favorito)?"Favorito":"Não favorito"}">${Number(g.favorito)?"♥":"♡"}</span></div></div></div>`;
  }).join("")||`<div class="empty">Nenhum jogo encontrado.</div>`;
 }
 function setFilter(x){filter=x;special="";renderNav();render();renderCategoryFilters()}function setSpecial(x){special=x;filter="";renderNav();renderCategoryFilters();render()}
