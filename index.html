@@ -68,6 +68,79 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:blo
 .detail-modal-status{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px;font-size:12px}
 .detail-modal-stars{color:#ffc94d;font-size:20px;letter-spacing:2px;margin-top:10px}
 @media(max-width:650px){.detail-modal-grid{grid-template-columns:minmax(0,1fr);gap:15px}.detail-modal-cover{width:min(230px,70%);margin:auto}.detail-modal-info h2{font-size:21px}}
+
+/* Locadora restaurada */
+.rental-overdue-alert{display:none;padding:12px;margin:12px 0;border:1px solid #9b5a25;border-radius:10px;background:#3a2415;color:#ffe0b8}.rental-overdue-alert.show{display:block}
+
+.rental-panel{display:none}
+
+.rental-panel.open{display:block}
+
+.rental-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+
+.rental-card{background:linear-gradient(145deg,#071426,#061225);border:1px solid var(--line);border-radius:9px;padding:14px}
+
+.rental-card strong{display:block;font-size:24px}
+.rental-card span{font-size:11px;color:var(--muted)}
+
+.rental-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+
+.rental-toolbar input,.rental-toolbar select{flex:1;min-width:180px}
+
+.rental-table{width:100%;border-collapse:collapse}
+.rental-table th,.rental-table td{padding:10px;border-bottom:1px solid #163354;text-align:left;font-size:11px;vertical-align:middle}
+.rental-table th{color:#75b7ff;text-transform:uppercase;font-size:9px}
+
+.status-pill{display:inline-block;padding:4px 7px;border-radius:5px;font-size:9px;font-weight:bold;border:1px solid #23466f}
+
+.rental-empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed #23466f;border-radius:9px}
+.rental-grid{grid-template-columns:repeat(2,1fr)}
+.rental-grid{grid-template-columns:1fr}
+
+
+/* ==========================================================
+   NEW GAMES — V12.8.2
+   MELHORIAS 9 e 10 — LOCADORA PRO + ALERTAS ADMINISTRATIVOS
+   ========================================================== */
+.rental-grid{grid-template-columns:repeat(5,1fr)!important}
+
+.rental-card.alert-card{border-color:#7a3038!important;background:linear-gradient(145deg,#251018,#120a10)!important}
+
+.rental-card.alert-card strong{color:#ff8d8d}
+
+.rental-client-info{display:flex;flex-direction:column;gap:2px}
+
+.rental-client-info small{color:#7890b2;font-size:9px}
+
+.rental-actions{display:flex;gap:5px;flex-wrap:wrap}
+
+.rental-table tr.rental-row-late td{background:rgba(120,20,35,.08)}
+
+.rental-table tr.rental-row-late td:first-child{border-left:3px solid #ff3158}
+
+.rental-due-today{color:#ffd05a!important;font-weight:800}
+
+.rental-total-line{display:flex;justify-content:flex-end;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid #163354;font-size:11px}
+
+.rental-total-line b{color:#fff}
+.rental-grid{grid-template-columns:repeat(3,1fr)!important}
+.rental-grid{grid-template-columns:repeat(2,1fr)!important}
+.rental-grid{grid-template-columns:1fr!important}
+
+
+.rental-status{display:inline-flex;align-items:center;gap:5px;font-size:9px;padding:4px 7px;border-radius:5px;border:1px solid #23466f;background:#061a33}
+.rental-available{color:#52e69a}
+.rental-loaned{color:#63a9ff}
+.rental-reserved{color:#ffd05a}
+.rental-maintenance{color:#c0a0ff}
+.rental-overdue{color:#ff8d8d}
+
+.stat,.admin-card,.rental-card{
+  background:linear-gradient(145deg,rgba(7,22,42,.96),rgba(5,17,33,.96))!important;
+  border-color:#173e68!important;
+}
+
+.rental-table{min-width:760px}
 </style>
 </head>
 <body>
@@ -97,7 +170,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:blo
 
 <section id="admin" class="admin">
 <div class="admin-head"><div><div class="admin-title">🔐 Área Administrativa</div><div class="sub">Gerencie sua coleção PlayStation</div></div><div class="buttons"><button class="btn" onclick="closeAdmin()">🌐 Área pública</button><button class="btn danger" onclick="logout()">Sair</button></div></div>
-<div class="admin-cards">
+<div class="buttons" style="margin:12px 0"><button class="btn active" id="adminTabGames" onclick="adminTab('games')">🎮 Coleção</button><button class="btn" id="adminTabRental" onclick="adminTab('rental')">🏪 Locadora</button></div><div id="gamesAdminPanel"><div class="admin-cards">
 <div class="admin-card active" id="afAll" onclick="setAF('all')"><strong id="aTotal">0</strong><span>🎮 Todos os jogos</span></div>
 <div class="admin-card" id="afWith" onclick="setAF('with')"><strong id="aWith">0</strong><span>🟢 Com capa</span></div>
 <div class="admin-card" id="afWithout" onclick="setAF('without')"><strong id="aWithout">0</strong><span>⚪ Sem capa</span></div>
@@ -106,7 +179,28 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:blo
 <div class="tools"><div class="search"><input id="adminSearch" placeholder="Pesquisar jogo..."></div><select id="adminCat"></select><button class="btn primary" onclick="gameModal()">＋ Cadastrar</button></div>
 <div class="section-head"><h2>Gerenciar jogos</h2><div class="result" id="adminResult"></div></div>
 <table class="table"><thead><tr><th>Capa</th><th>Jogo</th><th>Categoria</th><th>Ano</th><th>Nota</th><th>Status</th><th>Ações</th></tr></thead><tbody id="adminBody"></tbody></table>
-</div>
+</div></div>
+<section class="rental-panel" id="rentalPanel">
+    <div class="admin-toolbar-head">
+      <div><div class="admin-section-title">🏪 Gestão de locações</div><div class="admin-section-sub">Clientes, locações, devoluções e pendências. Os registros desta primeira etapa ficam vinculados a este navegador.</div></div>
+      <div class="buttons"><button class="btn primary" onclick="clientModal()">＋ Cliente</button><button class="btn primary" onclick="rentalModal()">＋ Nova locação</button></div>
+    </div>
+    <div class="rental-overdue-alert" id="rentalOverdueAlert"><strong id="rentalOverdueTitle"></strong><div id="rentalOverdueText"></div><div id="rentalOverdueList"></div></div>
+    <div class="rental-grid">
+      <div class="rental-card"><strong id="rClients">0</strong><span>Clientes cadastrados</span></div>
+      <div class="rental-card"><strong id="rActive">0</strong><span>Locações ativas</span></div>
+      <div class="rental-card"><strong id="rLate">0</strong><span>Locações atrasadas</span></div>
+      <div class="rental-card"><strong id="rRevenue">R$ 0,00</strong><span>Valores registrados</span></div><div class="rental-card"><strong id="rToday">0</strong><span>Devoluções hoje</span></div>
+    </div>
+    <div class="table-wrap">
+      <div class="rental-toolbar">
+        <input id="rentalSearch" placeholder="🔎 Pesquisar cliente ou jogo...">
+        <select id="rentalFilter"><option value="">Todas as locações</option><option value="active">Ativas</option><option value="late">Atrasadas</option><option value="returned">Devolvidas</option></select>
+        <button class="btn" onclick="clientListModal()">👤 Clientes</button>
+      </div>
+      <div id="rentalTableWrap"></div>
+    </div>
+  </section>
 </section>
 </main>
 </div>
@@ -119,6 +213,41 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:blo
 <div class="modal" id="gameDetailModal" onclick="if(event.target===this)closeGameDetails()"><div class="detail-modal-box"><div class="section-head"><h2>🎮 Detalhes do jogo</h2><button class="btn" onclick="closeGameDetails()" aria-label="Fechar">×</button></div><div class="detail-modal-grid"><div class="detail-modal-cover" id="detailCover"></div><div class="detail-modal-info"><h2 id="detailName"></h2><div class="detail-modal-meta" id="detailMeta"></div><div class="detail-modal-stars" id="detailStars"></div><div class="detail-modal-status" id="detailStatus"></div><div class="detail-modal-description" id="detailDescription"></div></div></div></div></div>
 <div class="toast" id="toast"></div>
 
+<div class="modal" id="clientModal">
+  <div class="box">
+    <div class="section-head"><h2 id="clientTitle">Cadastrar cliente</h2><button class="btn" onclick="closeModal('clientModal')">×</button></div>
+    <form class="form" id="clientForm">
+      <input type="hidden" id="clientId">
+      <div class="full"><label>Nome completo</label><input id="clientName" required></div>
+      <div><label>Telefone</label><input id="clientPhone" placeholder="(00) 00000-0000"></div>
+      <div><label>E-mail</label><input id="clientEmail" type="email"></div>
+      <div><label>Observações</label><input id="clientNotes"></div>
+      <div class="full buttons"><button type="button" class="btn" onclick="closeModal('clientModal')">Cancelar</button><button class="btn primary">Salvar cliente</button></div>
+    </form>
+  </div>
+</div>
+<div class="modal" id="rentalModal">
+  <div class="box">
+    <div class="section-head"><h2 id="rentalTitle">Nova locação</h2><button class="btn" onclick="closeModal('rentalModal')">×</button></div>
+    <form class="form" id="rentalForm">
+      <input type="hidden" id="rentalId">
+      <div class="full"><label>Cliente</label><select id="rentalClient" required></select></div>
+      <div class="full"><label>Jogo</label><select id="rentalGame" required></select></div>
+      <div><label>Data da retirada</label><input id="rentalStart" type="date" required></div>
+      <div><label>Devolução prevista</label><input id="rentalDue" type="date" required></div>
+      <div><label>Valor da locação</label><input id="rentalPrice" type="number" min="0" step="0.01" value="0"></div>
+      <div><label>Desconto</label><input id="rentalDiscount" type="number" min="0" step="0.01" value="0"></div>
+      <div class="full"><label>Observações</label><textarea id="rentalNotes"></textarea></div>
+      <div class="full buttons"><button type="button" class="btn" onclick="closeModal('rentalModal')">Cancelar</button><button class="btn primary">Salvar locação</button></div>
+    </form>
+  </div>
+</div>
+<div class="modal" id="clientListModal">
+  <div class="box">
+    <div class="section-head"><h2>👤 Clientes</h2><button class="btn" onclick="closeModal('clientListModal')">×</button></div>
+    <div id="clientListBody"></div>
+  </div>
+</div>
 <script>
 const API="https://new-colecao-games-api.parqueclube1bloco2d.workers.dev";
 const ICONS={"Horror / Survival Horror":"🧟","Ação / Aventura":"⚔️","Tiro / FPS":"🔫","Luta":"🥊","Esportes":"⚽","Corrida / Velocidade":"🏎️","RPG":"🗺️","Anime / Mangá":"🥷","LEGO / Família":"🧱","Plataforma / Arcade":"🎮","Narrativa / História":"📖","Stealth / Tático":"🕵️","Ficção Científica":"🚀","Cooperativo":"🤝","Estratégia / Casual":"🧩","Simulação":"🎯"};
@@ -227,6 +356,99 @@ async function uploadCover(){const f=$("coverFile").files[0];if(!coverId||!f)ret
 function toast(m){$("toast").textContent=m;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",2800)}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){document.querySelectorAll(".modal").forEach(m=>m.classList.remove("open"))}})
 load();
+
+/* --- Módulo Locadora restaurado --- */
+
+const CLIENTS_KEY="ng_rental_clients_v1", RENTALS_KEY="ng_rentals_v1";
+function readStore(k){try{return JSON.parse(localStorage.getItem(k)||"[]")}catch{return[]}}
+const rentalMetaKey=id=>"ng_game_meta_"+id;
+function getMeta(id){try{return JSON.parse(localStorage.getItem(rentalMetaKey(id))||"{}")}catch{return{}}}
+function writeStore(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function clients(){return readStore(CLIENTS_KEY)}
+function rentals(){return readStore(RENTALS_KEY)}
+function saveClients(v){writeStore(CLIENTS_KEY,v)}
+function saveRentals(v){writeStore(RENTALS_KEY,v)}
+function closeModal(id){$(id).classList.remove("open")}
+function adminTab(tab){
+  $("gamesAdminPanel").style.display=tab==="games"?"block":"none";
+  $("rentalPanel").classList.toggle("open",tab==="rental");
+  $("adminTabGames").classList.toggle("active",tab==="games");
+  $("adminTabRental").classList.toggle("active",tab==="rental");
+  if(tab==="rental")renderRentals();
+}
+function dateBR(s){if(!s)return"—";const [y,m,d]=s.split("-");return d+"/"+m+"/"+y}
+function rentalLate(r){return !r.returnedAt&&r.due&&r.due<todayISO()}
+function rentalToday(r){return !r.returnedAt&&r.due===todayISO()}
+function rentalActiveForGame(gameId,excludeId=null){return rentals().filter(r=>!r.returnedAt&&String(r.gameId)===String(gameId)&&String(r.id)!==String(excludeId)).length}
+function gameCopiesAvailable(gameId,excludeId=null){
+  const g=games.find(x=>String(x.id)===String(gameId));
+  const m=g?getMeta(gameId):{};
+  const total=Math.max(1,Number(m.copies||1));
+  return Math.max(0,total-rentalActiveForGame(gameId,excludeId));
+}
+function clientName(id){return clients().find(c=>String(c.id)===String(id))?.name||"Cliente removido"}
+function gameName(id){return games.find(g=>String(g.id)===String(id))?.nome||"Jogo removido"}
+function rentalModal(id=null){
+  const rs=rentals(),r=id?rs.find(x=>String(x.id)===String(id)):null;
+  const cs=clients();
+  $("rentalClient").innerHTML=cs.length?cs.map(c=>`<option value="${c.id}">${esc(c.name)}${c.phone?" — "+esc(c.phone):""}</option>`).join(""):`<option value="">Cadastre um cliente primeiro</option>`;
+  $("rentalGame").innerHTML=games.map(g=>{
+    const av=gameCopiesAvailable(g.id,id);
+    return `<option value="${g.id}" ${av<=0&&!r?"disabled":""}>${esc(g.nome)} — ${esc(g.plataforma||"PS4")} — ${av} disponível(is)</option>`;
+  }).join("");
+  const now=todayISO();
+  $("rentalId").value=r?.id||"";$("rentalTitle").textContent=r?"Editar locação":"Nova locação";
+  $("rentalClient").value=r?.clientId||cs[0]?.id||"";
+  $("rentalGame").value=r?.gameId||games[0]?.id||"";
+  $("rentalStart").value=r?.start||now;$("rentalDue").value=r?.due||"";
+  $("rentalPrice").value=r?.price??0;$("rentalDiscount").value=r?.discount??0;$("rentalNotes").value=r?.notes||"";
+  $("rentalModal").classList.add("open");
+}
+function clientModal(id=null){
+  const c=clients().find(x=>String(x.id)===String(id));
+  $("clientId").value=c?.id||"";$("clientTitle").textContent=c?"Editar cliente":"Cadastrar cliente";
+  $("clientName").value=c?.name||"";$("clientPhone").value=c?.phone||"";$("clientEmail").value=c?.email||"";$("clientNotes").value=c?.notes||"";
+  $("clientModal").classList.add("open");
+}
+function clientListModal(){
+  const cs=clients();
+  $("clientListBody").innerHTML=cs.length?`<div class="table-wrap"><table class="rental-table"><thead><tr><th>Nome</th><th>Telefone</th><th>E-mail</th><th>Ações</th></tr></thead><tbody>${cs.map(c=>`<tr><td><b>${esc(c.name)}</b></td><td>${esc(c.phone||"—")}</td><td>${esc(c.email||"—")}</td><td><button class="btn" onclick="clientModal(${c.id});closeModal('clientListModal')">Editar</button></td></tr>`).join("")}</tbody></table></div>`:`<div class="rental-empty">Nenhum cliente cadastrado.</div>`;
+  $("clientListModal").classList.add("open");
+}
+function renderRentals(){
+  const rs=rentals(),cs=clients(),active=rs.filter(r=>!r.returnedAt),late=rs.filter(rentalLate),today=rs.filter(rentalToday);
+  $("rClients").textContent=cs.length;$("rActive").textContent=active.length;$("rLate").textContent=late.length;$("rToday").textContent=today.length;
+  const total=rs.reduce((s,r)=>s+Math.max(0,Number(r.price||0)-Number(r.discount||0)),0);
+  $("rRevenue").textContent=total.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+  const alertBox=$("rentalOverdueAlert");
+  if(late.length){
+    alertBox.classList.add("show");
+    $("rentalOverdueTitle").textContent=late.length===1?"🚨 1 locação está atrasada":`🚨 ${late.length} locações estão atrasadas`;
+    $("rentalOverdueText").textContent="A devolução prevista já passou. Acompanhe abaixo para regularizar.";
+    $("rentalOverdueList").innerHTML=late.slice(0,5).map(r=>`<div>• <b>${esc(gameName(r.gameId))}</b> — ${esc(clientName(r.clientId))} — ${overdueDays(r.due)} dia(s)</div>`).join("")+(late.length>5?`<div>• +${late.length-5} outra(s)</div>`:"");
+  }else{
+    alertBox.classList.remove("show");$("rentalOverdueText").textContent="";$("rentalOverdueList").innerHTML="";
+  }
+  const q=($("rentalSearch").value||"").toLowerCase().trim(),f=$("rentalFilter").value;
+  const list=rs.filter(r=>{
+    const txt=(clientName(r.clientId)+" "+gameName(r.gameId)).toLowerCase();
+    return(!q||txt.includes(q))&&(!f||(f==="active"&&!r.returnedAt)||(f==="late"&&rentalLate(r))||(f==="today"&&rentalToday(r))||(f==="returned"&&r.returnedAt));
+  }).sort((a,b)=>String(b.start).localeCompare(String(a.start)));
+  $("rentalTableWrap").innerHTML=list.length?`<table class="rental-table"><thead><tr><th>Cliente</th><th>Jogo</th><th>Retirada</th><th>Devolução</th><th>Valor</th><th>Status</th><th>Ações</th></tr></thead><tbody>${list.map(r=>{
+    const late=rentalLate(r),dueToday=rentalToday(r),status=r.returnedAt?`<span class="status-pill status-returned">✓ Devolvido</span>`:late?`<span class="status-pill status-late">⚠️ Atrasado</span>`:dueToday?`<span class="status-pill status-pending">⏰ Hoje</span>`:`<span class="status-pill status-active">📤 Ativo</span>`;
+    const val=Math.max(0,Number(r.price||0)-Number(r.discount||0)).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+    return `<tr class="${late?"rental-row-late":""}"><td><div class="rental-client-info"><b>${esc(clientName(r.clientId))}</b>${clients().find(c=>String(c.id)===String(r.clientId))?.phone?`<small>${esc(clients().find(c=>String(c.id)===String(r.clientId)).phone)}</small>`:""}</div></td><td>${esc(gameName(r.gameId))}</td><td>${dateBR(r.start)}</td><td class="${dueToday?"rental-due-today":""}">${dateBR(r.due)}${late?`<br><small class="status-late">${overdueDays(r.due)} dia(s) de atraso</small>`:dueToday?`<br><small class="rental-due-today">Devolução hoje</small>`:""}</td><td>${val}</td><td>${status}</td><td><div class="rental-actions"><button class="btn" onclick="rentalModal(${r.id})">Editar</button>${!r.returnedAt?`<button class="btn green" onclick="returnRental(${r.id})">Devolver</button>`:""}</div></td></tr>`;
+  }).join("")}</tbody></table><div class="rental-total-line"><span>Total registrado:</span><b>${total.toLocaleString("pt-BR",{style:"currency",currency:"BRL"})}</b></div>`:`<div class="rental-empty">Nenhuma locação encontrada.</div>`;
+}
+function returnRental(id){
+  const rs=rentals(),r=rs.find(x=>String(x.id)===String(id));if(!r)return;
+  r.returnedAt=todayISO();saveRentals(rs);renderRentals();toast("Jogo devolvido.");
+}
+function todayISO(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function overdueDays(date){const a=new Date(date+"T00:00:00"),b=new Date(todayISO()+"T00:00:00");return Math.max(1,Math.floor((b-a)/86400000))}
+function openAdmin(){$("public").classList.add("hidden");$("admin").classList.add("open");adminTab("games");updateAdmin();renderAdmin();renderRentals()}
+$("clientForm")
+$("rentalForm")
 </script>
 </body>
 </html>
