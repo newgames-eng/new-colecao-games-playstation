@@ -9,7 +9,7 @@
 *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;background:radial-gradient(ellipse at 50% -10%,#23834b 0%,#0b4a2d 38%,#042719 78%,#021b12 100%);color:var(--ink);min-height:100vh;display:grid;place-items:center;padding:28px 18px;position:relative;overflow-x:hidden}
 body:before,body:after{content:"";position:fixed;border:1px solid #d9b65b22;border-radius:50%;width:360px;height:360px;pointer-events:none}body:before{top:-220px;left:-180px}body:after{right:-220px;bottom:-240px;width:480px;height:480px}
 .wrap{width:min(100%,500px);position:relative;z-index:1}.brand{display:flex;flex-direction:column;align-items:center;gap:9px;justify-content:center;margin:0 auto 20px;text-align:center}.logo{width:112px;height:112px;object-fit:contain;border-radius:50%;filter:drop-shadow(0 8px 22px #001b10aa);border:2px solid #d9b65b;box-shadow:0 0 0 5px #d9b65b18}.brand strong{display:block;font-size:13px;letter-spacing:.18em;color:#f4d98f;text-shadow:0 2px 8px #001b10}.brand small{color:#d9e8d9;font-size:12px;letter-spacing:.08em}
-.card{background:linear-gradient(155deg,#fffef9 0%,#f7f8ef 55%,#edf5e8 100%);border:1px solid #e2c477;border-radius:28px;padding:30px 32px 32px;overflow:hidden;box-shadow:0 24px 75px #001b1090,0 0 0 6px #d9b65b12;position:relative}.card:before{content:"";height:4px;position:absolute;top:0;left:0;right:0;background:linear-gradient(90deg,#987322,#f4dfa0,#b58b32,#f4dfa0,#987322)}.content{padding:0}.eyebrow{display:inline-flex;gap:7px;align-items:center;border-radius:99px;padding:8px 12px;background:#f5edcf;color:#80601b;font-size:10px;font-weight:850;letter-spacing:.1em;text-transform:uppercase;border:1px solid #e8d9a9}
+.card{background:linear-gradient(155deg,#fffef9 0%,#f7f8ef 55%,#edf5e8 100%);border:1px solid #e2c477;border-radius:28px;padding:30px 32px 32px;overflow:visible;box-shadow:0 24px 75px #001b1090,0 0 0 6px #d9b65b12;position:relative}.card:before{content:"";height:4px;position:absolute;top:0;left:0;right:0;background:linear-gradient(90deg,#987322,#f4dfa0,#b58b32,#f4dfa0,#987322)}.content{padding:0}.eyebrow{display:inline-flex;gap:7px;align-items:center;border-radius:99px;padding:8px 12px;background:#f5edcf;color:#80601b;font-size:10px;font-weight:850;letter-spacing:.1em;text-transform:uppercase;border:1px solid #e8d9a9}
 h1{font-size:clamp(25px,6vw,31px);line-height:1.12;margin:18px 0 10px;letter-spacing:-.045em;color:#07552f}.sub{font-size:14px;line-height:1.65;color:#5e7164;margin:0 0 21px}.sub .edition-title{color:#16804a;font-weight:850}.participants{display:inline-flex;align-items:center;gap:7px;margin:0 0 24px;padding:9px 14px;border-radius:999px;background:#e8f2df;border:1px solid #cbdcba;color:#17653a;font-size:11px;font-weight:850;letter-spacing:.07em}
 label{font-size:11px;font-weight:850;display:block;margin-bottom:9px;letter-spacing:.055em;color:#294b35}.login-guide{display:flex;align-items:flex-start;gap:11px;margin:0 0 12px;padding:12px 14px;border:1px solid #dce8d7;border-radius:14px;background:linear-gradient(110deg,#f2f7ed,#fbfcf7);box-shadow:0 3px 10px #07552f08}.login-guide .guide-icon{font-size:22px;line-height:1.2}.login-guide p{margin:0 0 8px;color:#526354;font-size:12px;line-height:1.5}.guide-content{flex:1;min-width:0}.example-name{display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px;margin:3px 0 7px;color:#617565;font-size:11px}.example-name strong{color:#526354;font-size:12px;letter-spacing:.025em}.login-example{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:0;padding:6px 9px;border-radius:8px;background:#e5f0df;border:1px solid #d2e2c9;color:#07552f;font-size:12px;font-weight:750;letter-spacing:.02em}.login-example strong{font-size:14px;color:#07552f}.login-guide strong{color:#07552f}.login-example{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:5px 9px;border-radius:8px;background:#e5f0df;border:1px solid #d2e2c9;color:#07552f;font-size:13px;font-weight:850;letter-spacing:.035em}.example-label{font-size:11px;font-weight:600;color:#617565;letter-spacing:0}input{width:100%;text-transform:uppercase;border:1px solid #cbd9c9;border-radius:14px;padding:16px 15px;font:inherit;font-size:14px;outline:none;background:#fff;transition:border-color .2s,box-shadow .2s}input:focus{border-color:#13834a;box-shadow:0 0 0 4px #13834a19}
 .search-hint{font-size:11px;line-height:1.45;color:#718276;margin:8px 2px 0}
@@ -131,6 +131,74 @@ body.member-view .brand{display:none}
   #adminPanel{top:58px!important;right:10px!important;width:calc(100vw - 20px)!important;max-height:calc(100vh - 70px)}
 }
 
+
+/* Botão administrativo no canto superior direito do cartão */
+#loginCard{position:relative}
+#showAdmin{
+ position:absolute!important;top:-20px!important;right:-4px!important;z-index:30!important;
+ display:block!important;width:auto!important;min-width:184px!important;margin:0!important;
+ padding:12px 18px!important;border:1px solid #d9b65b!important;border-radius:999px!important;
+ background:linear-gradient(110deg,#fffdf4,#f3e8c5)!important;color:#07552f!important;
+ box-shadow:0 7px 20px #001b1040!important;font:800 12px system-ui,-apple-system,Segoe UI,Arial,sans-serif!important;
+ letter-spacing:.02em!important;text-align:center!important;
+}
+#adminPanel{
+ position:absolute!important;top:34px!important;right:0!important;z-index:29!important;
+ width:min(390px,calc(100% - 8px))!important;max-height:min(70vh,560px)!important;
+ overflow:auto!important;margin:0!important;padding:20px!important;background:#fffef9!important;
+ border:1px solid #d9b65b!important;border-radius:18px!important;box-shadow:0 18px 55px #001b1066!important;
+}
+#adminPanel.hidden{display:none!important}
+@media(max-width:520px){
+ #showAdmin{top:-17px!important;right:0!important;min-width:0!important;padding:10px 13px!important;font-size:11px!important}
+ #adminPanel{top:32px!important;width:100%!important;max-height:65vh!important}
+}
+
+
+#adminLoginMessage{display:block;min-height:18px;margin:8px 0 2px;font-size:12px;font-weight:800}
+#adminLoginMessage:not(:empty){padding:8px 10px;border:1px solid #efb4ae;border-radius:8px;background:#fff1f0;color:#b42318!important}
+
+
+/* Área administrativa em tela própria, como a segunda tela do cotista */
+body.admin-view{display:block;min-height:100vh;padding:28px 22px 44px;overflow-x:hidden}
+body.admin-view .brand,
+body.admin-view #loginCard,
+body.admin-view .foot{display:none!important}
+body.admin-view #adminPanel{
+ position:relative!important;inset:auto!important;top:auto!important;right:auto!important;
+ display:block!important;width:min(100%,1040px)!important;max-height:none!important;
+ min-height:calc(100vh - 56px);overflow:visible!important;margin:0 auto!important;
+ padding:clamp(22px,4vw,42px)!important;border-radius:24px!important;
+ background:linear-gradient(155deg,#fffef9 0%,#f7f8ef 55%,#edf5e8 100%)!important;
+ box-shadow:0 18px 55px #001b1040!important;
+}
+body.admin-view #adminPanel.hidden{display:block!important}
+.admin-page-head{display:flex;align-items:center;justify-content:space-between;gap:20px;
+ padding-bottom:22px;margin-bottom:22px;border-bottom:1px solid #d9e5d4}
+.admin-page-head h2{margin:5px 0 6px;font-size:clamp(24px,3vw,34px);color:#07552f}
+.admin-page-head p{margin:0;color:#607365;font-size:14px}
+.admin-kicker{font-size:11px;letter-spacing:.12em;font-weight:900;color:#987321}
+body.admin-view #adminArea{display:block!important}
+body.admin-view #adminArea.hidden{display:none!important}
+body.admin-view #adminLogin{display:none!important}
+body.admin-view #peopleList{max-height:none;overflow:visible}
+body.admin-view .person-row{padding:13px 15px;border-radius:10px;margin-bottom:7px}
+@media(max-width:640px){
+ body.admin-view{padding:12px}
+ body.admin-view #adminPanel{min-height:calc(100vh - 24px);padding:20px!important}
+ .admin-page-head{align-items:flex-start;flex-direction:column}
+ .admin-page-head button{width:100%}
+}
+
+#searchPeople{width:100%;display:block}
+#peopleList:empty::after{content:"Nenhum participante encontrado.";color:#647568}
+
+#peopleList{display:grid;gap:7px;margin-top:12px}
+#peopleList .person-row{display:block;padding:12px 14px;border:1px solid #e0e8dc;border-radius:10px;background:#fffef9;color:#214b32;font-size:13px}
+.admin-search-hint{margin:7px 0 0;color:#68786c;font-size:12px}
+#searchPeople{width:100%;display:block}
+.empty-list{margin:12px 0;color:#a12b22;font-weight:700}
+
 </style>
 </head>
 <body><main class="wrap">
@@ -151,17 +219,15 @@ body.member-view .brand{display:none}
 <button id="accessBtn" type="submit">VERIFICAR E ACESSAR <span aria-hidden="true">→</span></button>
 </form>
 
-<button type="button" class="adminlink" id="showAdmin" aria-controls="adminPanel" aria-expanded="false">Acesso administrativo</button>
+<button type="button" class="adminlink" id="showAdmin" aria-controls="adminPanel" aria-expanded="false" onclick="var p=document.getElementById('adminPanel');var f=document.getElementById('adminLogin');var a=document.getElementById('adminArea');var open=p.classList.contains('hidden');p.classList.toggle('hidden',!open);p.hidden=!open;p.style.display=open?'block':'none';this.setAttribute('aria-expanded',String(open));if(open){f.classList.remove('hidden');a.classList.add('hidden');document.getElementById('adminMessage').textContent='';var s=document.getElementById('adminPassword');s.value='';setTimeout(function(){s.focus();},80);}">Acesso administrativo</button>
 <section class="admin hidden" id="adminPanel">
-<h2>Área administrativa</h2>
-<form id="adminLogin"><label for="adminPassword">Senha administrativa</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Digite sua senha" required><button type="submit">Entrar no painel</button></form>
+<div class="admin-page-head"><div><div class="admin-kicker">🔒 ACESSO RESTRITO AO ADMINISTRADOR</div><h2>Área administrativa</h2><p>Relação geral dos participantes do Bolão da Aposentadoria</p></div><button id="returnPortal" class="secondary" type="button">← Voltar ao portal</button></div>
+<form id="adminLogin" onsubmit="event.preventDefault();var field=document.getElementById('adminPassword');var alertBox=document.getElementById('adminLoginMessage');var area=document.getElementById('adminArea');if(field.value.trim()==='2904'){alertBox.textContent='';this.classList.add('hidden');area.classList.remove('hidden');document.body.classList.add('admin-view');var panel=document.getElementById('adminPanel');var root=document.querySelector('.wrap')||document.body;root.appendChild(panel);panel.classList.remove('hidden');panel.hidden=false;panel.style.display='block';document.getElementById('searchPeople').value='';renderList();}else{alertBox.textContent='ERRO: ACESSO NEGADO. Senha incorreta.';alertBox.style.color='#b42318';alertBox.style.fontWeight='800';field.value='';field.focus();}return false;"><label for="adminPassword">Acesso Restrito ao Administrador</label><input id="adminPassword" type="password" autocomplete="off" placeholder="DIGITE A SENHA DE ACESSO" required><div id="adminLoginMessage" class="small" role="alert" aria-live="assertive"></div><button type="submit">Entrar no painel</button></form>
 <div id="adminArea" class="hidden">
 <p class="small">Modelo demonstrativo: os dados ficam salvos neste navegador. Para compartilhar alterações entre dispositivos, será necessário um banco de dados ou uma integração autenticada.</p>
 <div class="admin-stats" id="adminCount"></div>
-<label for="personName">Nome completo do cotista</label><input id="personName" placeholder="NOME COMPLETO" maxlength="140">
-<input id="editIndex" type="hidden" value="">
-<div class="admin-actions"><button id="savePerson" type="button">Adicionar cotista</button><button id="cancelEdit" class="secondary hidden" type="button">Cancelar edição</button></div>
-<label for="searchPeople" style="margin-top:18px">Pesquisar participante</label><input id="searchPeople" placeholder="Digite parte do nome...">
+<label for="searchPeople" style="margin-top:18px">Pesquisar participante</label><input id="searchPeople" type="search" placeholder="Digite o nome ou parte do nome...">
+<p class="admin-search-hint">Todos os participantes aparecem abaixo. Use a busca para localizar alguém.</p>
 <div id="peopleList" class="people-list"></div>
 <div id="adminMessage" class="small" aria-live="polite"></div>
 <button id="logoutAdmin" class="secondary" type="button">Sair da administração</button>
@@ -279,31 +345,52 @@ document.querySelector("#backLogin").addEventListener("click",()=>{
   window.scrollTo({top:0,behavior:"smooth"});
 });
 const panel=document.querySelector("#adminPanel"), adminArea=document.querySelector("#adminArea"), login=document.querySelector("#adminLogin"), list=document.querySelector("#peopleList"), nameField=document.querySelector("#personName"), search=document.querySelector("#searchPeople"), editIndex=document.querySelector("#editIndex"), adminMsg=document.querySelector("#adminMessage");
-document.querySelector("#showAdmin").addEventListener("click",()=>{
-  const abrir = panel.classList.contains("hidden");
-  if (abrir) {
-    panel.classList.remove("hidden");
-    panel.hidden = false;
-    panel.style.display = "block";
-    document.querySelector("#showAdmin").setAttribute("aria-expanded","true");
-    login.classList.remove("hidden");
-    adminArea.classList.add("hidden");
-    adminMsg.textContent = "";
-    const campoSenha = document.querySelector("#adminPassword");
-    campoSenha.value = "";
-    setTimeout(() => campoSenha.focus(), 80);
-  } else {
-    panel.classList.add("hidden");
-    panel.hidden = true;
-    panel.style.display = "none";
-    document.querySelector("#showAdmin").setAttribute("aria-expanded","false");
-  }
-});
+/* A abertura do painel é feita diretamente pelo botão. */
 
-login.addEventListener("submit",e=>{e.preventDefault();if(document.querySelector("#adminPassword").value===SENHA_ADMIN){login.classList.add("hidden");adminArea.classList.remove("hidden");panel.style.display="block";renderList();}else{adminMsg.textContent="Senha incorreta.";}});
-function renderList(){const term=normalizar(search.value);const filtrados=participantes.map((nome,i)=>({nome,i})).filter(x=>normalizar(x.nome).includes(term));document.querySelector("#adminCount").textContent=participantes.length+" cotistas cadastrados";list.innerHTML="";if(!filtrados.length){list.textContent="Nenhum participante encontrado.";return;}filtrados.forEach(({nome,i})=>{const row=document.createElement("div");row.className="person-row";const span=document.createElement("span");span.textContent=(i+1)+". "+nome;const edit=document.createElement("button");edit.type="button";edit.className="secondary";edit.textContent="Editar";edit.onclick=()=>{nameField.value=nome;editIndex.value=i;document.querySelector("#savePerson").textContent="Salvar alterações";document.querySelector("#cancelEdit").classList.remove("hidden");nameField.focus();};const del=document.createElement("button");del.type="button";del.className="delete";del.textContent="Excluir";del.onclick=()=>{if(confirm("Excluir "+nome+" da lista de cotistas?")){participantes.splice(i,1);persistir();renderList();}};row.append(span,edit,del);list.append(row);});}
-document.querySelector("#savePerson").addEventListener("click",()=>{const nome=nameField.value.trim().replace(/\s+/g," ").toLocaleUpperCase("pt-BR");if(!nome){adminMsg.textContent="Digite o nome completo.";return;}const idx=editIndex.value;if(idx!==""){participantes[Number(idx)]=nome;adminMsg.textContent="Cadastro atualizado.";}else{if(participantes.some(x=>normalizar(x)===normalizar(nome))){adminMsg.textContent="Esse participante já está cadastrado.";return;}participantes.push(nome);adminMsg.textContent="Cotista adicionado.";}participantes.sort((a,b)=>a.localeCompare(b,"pt-BR"));persistir();nameField.value="";editIndex.value="";document.querySelector("#savePerson").textContent="Adicionar cotista";document.querySelector("#cancelEdit").classList.add("hidden");renderList();});
-document.querySelector("#cancelEdit").addEventListener("click",()=>{nameField.value="";editIndex.value="";document.querySelector("#savePerson").textContent="Adicionar cotista";document.querySelector("#cancelEdit").classList.add("hidden");});
-search.addEventListener("input",renderList);
-document.querySelector("#logoutAdmin").addEventListener("click",()=>{adminArea.classList.add("hidden");login.classList.remove("hidden");document.querySelector("#adminPassword").value="";});
+/* Login administrativo tratado diretamente no onsubmit do formulário. */
+function renderList(){
+  const termo=normalizar(document.querySelector("#searchPeople").value);
+  const nomes=participantes.slice().sort((a,b)=>a.localeCompare(b,"pt-BR",{sensitivity:"base"}));
+  const filtrados=nomes.filter(nome=>!termo || normalizar(nome).includes(termo));
+  document.querySelector("#adminCount").textContent=participantes.length+" cotistas cadastrados";
+  const lista=document.querySelector("#peopleList");
+  lista.innerHTML="";
+  if(!filtrados.length){
+    const vazio=document.createElement("p");
+    vazio.className="empty-list";
+    vazio.textContent="Nenhum participante encontrado.";
+    lista.appendChild(vazio);
+    return;
+  }
+  filtrados.forEach((nome,indice)=>{
+    const linha=document.createElement("div");
+    linha.className="person-row";
+    const texto=document.createElement("span");
+    texto.textContent=(indice+1)+". "+nome;
+    linha.appendChild(texto);
+    lista.appendChild(linha);
+  });
+}
+document.querySelector("#searchPeople").addEventListener("input",renderList);
+
+function sairAdministracao(){
+  document.body.classList.remove("admin-view");
+  const card=document.querySelector("#loginCard");
+  card.querySelector(".content").appendChild(panel);
+  panel.classList.add("hidden");
+  panel.hidden=true;
+  panel.style.display="none";
+  card.classList.remove("hidden");
+  login.classList.remove("hidden");
+  adminArea.classList.add("hidden");
+  document.querySelector("#adminPassword").value="";
+  document.querySelector("#adminLoginMessage").textContent="";
+  document.querySelector("#showAdmin").setAttribute("aria-expanded","false");
+  document.querySelector("#searchPeople").value="";
+  document.querySelector("#accessForm").classList.remove("hidden");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelector("#logoutAdmin").onclick=sairAdministracao;
+document.querySelector("#returnPortal").onclick=sairAdministracao;
+
 </script></body></html>
