@@ -199,6 +199,29 @@ body.admin-view .person-row{padding:13px 15px;border-radius:10px;margin-bottom:7
 #searchPeople{width:100%;display:block}
 .empty-list{margin:12px 0;color:#a12b22;font-weight:700}
 
+/* Destaque de busca e espaçamento confortável da relação */
+#peopleList{gap:12px!important}
+#peopleList .person-row{padding:15px 16px!important;min-height:48px;line-height:1.5}
+#peopleList .person-row>span{display:flex;align-items:flex-start;gap:5px;flex-wrap:wrap}
+.person-number{font-weight:800;color:#07552f;flex:0 0 auto}
+.person-name{min-width:0}
+.search-match{background:#ffe28a;color:#163b25;font-weight:900;border-radius:4px;padding:1px 3px;box-shadow:0 0 0 1px #d9b65b}
+.member-welcome{display:flex!important;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.member-welcome-text{min-width:0;flex:1}
+.member-return{flex:0 0 auto;padding:10px 14px!important}
+@media(max-width:520px){.member-welcome{align-items:stretch}.member-return{width:100%}}
+
+/* Linhas mais compactas, com nome justificado de uma ponta à outra */
+#peopleList{display:flex!important;flex-direction:column!important;gap:6px!important;margin-top:12px}
+#peopleList .person-row{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ gap:14px!important;padding:10px 14px!important;min-height:42px!important;
+ border:1px solid #e0e8dc!important;border-radius:10px!important;
+ background:#fffef9!important;color:#214b32!important;font-size:13px!important;line-height:1.35!important;
+}
+#peopleList .person-number{flex:0 0 auto!important;font-weight:850!important;color:#07552f!important;text-align:left!important}
+#peopleList .person-name{flex:1 1 auto!important;min-width:0!important;text-align:right!important}
+
 </style>
 </head>
 <body><main class="wrap">
@@ -237,7 +260,7 @@ body.admin-view .person-row{padding:13px 15px;border-radius:10px;margin-bottom:7
 </section>
 
 <section class="member-page hidden" id="memberPage" aria-label="Área do cotista após o login">
-  <div class="member-welcome">🍀 ACESSO LIBERADO <span id="memberName"></span></div>
+  <div class="member-welcome"><div class="member-welcome-text">🍀 ACESSO LIBERADO <span id="memberName"></span></div><button id="memberReturnPortal" class="secondary member-return" type="button">← Voltar ao portal</button></div>
   <section class="bolao-info" aria-label="Informações gerais do bolão">
   <div class="bolao-info-head">
     <div class="info-kicker">🍀 BOLÃO DA APOSENTADORIA</div>
@@ -336,20 +359,32 @@ form.addEventListener("submit",e=>{
     message.innerHTML='<div class="notice-heading"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="M12 8v5"/><path d="M12 16h.01"/></svg><span>ACESSO NÃO AUTORIZADO!</span></div><strong class="notice-title">Nome não encontrado!</strong><p class="notice-description">Participante não faz parte do bolão. Confira se digitou o primeiro nome e o último sobrenome corretamente.</p><a class="contact-link" href="https://wa.me/5561986038106" target="_blank" rel="noopener noreferrer">Fale com o organizador pelo WhatsApp</a>';
   }
 });
-document.querySelector("#backLogin").addEventListener("click",()=>{
+function voltarDoCotista(){
   document.querySelector("#memberPage").classList.add("hidden");
   document.body.classList.remove("member-view");
   document.querySelector("#loginCard").classList.remove("hidden");
   document.querySelector(".foot").classList.remove("hidden");
-  input.value="";message.textContent="";nameResults.innerHTML="";
+  input.value="";
+  message.textContent="";
+  nameResults.innerHTML="";
   window.scrollTo({top:0,behavior:"smooth"});
-});
+}
+const memberReturnButton=document.querySelector("#memberReturnPortal");
+if(memberReturnButton) memberReturnButton.addEventListener("click",voltarDoCotista);
+
 const panel=document.querySelector("#adminPanel"), adminArea=document.querySelector("#adminArea"), login=document.querySelector("#adminLogin"), list=document.querySelector("#peopleList"), nameField=document.querySelector("#personName"), search=document.querySelector("#searchPeople"), editIndex=document.querySelector("#editIndex"), adminMsg=document.querySelector("#adminMessage");
 /* A abertura do painel é feita diretamente pelo botão. */
 
 /* Login administrativo tratado diretamente no onsubmit do formulário. */
+function escaparHtml(valor){
+  return String(valor).replace(/[&<>"']/g,caractere=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[caractere]));
+}
+function escaparHtml(valor){
+  return String(valor).replace(/[&<>"']/g,caractere=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[caractere]));
+}
 function renderList(){
-  const termo=normalizar(document.querySelector("#searchPeople").value);
+  const termoBruto=document.querySelector("#searchPeople").value.trim();
+  const termo=normalizar(termoBruto);
   const nomes=participantes.slice().sort((a,b)=>a.localeCompare(b,"pt-BR",{sensitivity:"base"}));
   const filtrados=nomes.filter(nome=>!termo || normalizar(nome).includes(termo));
   document.querySelector("#adminCount").textContent=participantes.length+" cotistas cadastrados";
@@ -362,12 +397,28 @@ function renderList(){
     lista.appendChild(vazio);
     return;
   }
+  const termoSeguro=termoBruto.replace(/[.*+?^${}()|[\\]\\]/g,"\\$&");
   filtrados.forEach((nome,indice)=>{
     const linha=document.createElement("div");
     linha.className="person-row";
-    const texto=document.createElement("span");
-    texto.textContent=(indice+1)+". "+nome;
-    linha.appendChild(texto);
+    const cotaOficial=PARTICIPANTES_INICIAIS.findIndex(item=>normalizar(item)===normalizar(nome));
+    const cotaNumero=cotaOficial>=0?cotaOficial+1:PARTICIPANTES_INICIAIS.length+
+      participantes.filter(item=>!PARTICIPANTES_INICIAIS.some(oficial=>normalizar(oficial)===normalizar(item)))
+        .sort((a,b)=>a.localeCompare(b,"pt-BR",{sensitivity:"base"}))
+        .findIndex(item=>normalizar(item)===normalizar(nome))+1;
+    const numero=document.createElement("span");
+    numero.className="person-number";
+    numero.textContent="Cota "+cotaNumero;
+    const nomeSpan=document.createElement("span");
+    nomeSpan.className="person-name";
+    if(termoBruto && termoSeguro){
+      const regex=new RegExp("("+termoSeguro+")","ig");
+      nomeSpan.innerHTML=escaparHtml(nome).replace(regex,'<mark class="search-match">$1</mark>');
+    }else{
+      nomeSpan.textContent=nome;
+    }
+    linha.appendChild(numero);
+    linha.appendChild(nomeSpan);
     lista.appendChild(linha);
   });
 }
@@ -390,7 +441,9 @@ function sairAdministracao(){
   document.querySelector("#accessForm").classList.remove("hidden");
   window.scrollTo({top:0,behavior:"smooth"});
 }
-document.querySelector("#logoutAdmin").onclick=sairAdministracao;
-document.querySelector("#returnPortal").onclick=sairAdministracao;
+const logoutAdminButton=document.querySelector("#logoutAdmin");
+const returnAdminButton=document.querySelector("#returnPortal");
+if(logoutAdminButton) logoutAdminButton.onclick=sairAdministracao;
+if(returnAdminButton) returnAdminButton.onclick=sairAdministracao;
 
 </script></body></html>
