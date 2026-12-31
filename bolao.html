@@ -283,6 +283,29 @@ body.admin-view .person-row{padding:13px 15px;border-radius:10px;margin-bottom:7
 .member-conference-toggle[aria-expanded="true"] .member-conference-chevron{transform:rotate(180deg)}
 .member-check-panel[hidden]{display:none!important}
 .member-check-panel{margin-top:12px}
+
+/* Ajustes solicitados para o painel do cotista. */
+.member-metrics-simple{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important}
+.member-metrics-simple .bolao-metric{min-width:0;padding:15px 7px!important}
+.member-metrics-simple .bolao-metric strong{font-size:clamp(14px,3.2vw,21px)!important;white-space:nowrap}
+.member-metrics-simple .bolao-metric span{font-size:10px!important;line-height:1.25}
+.member-conference-launch{margin:0 0 12px!important}
+.member-check-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.member-check-heading h3{margin:0}
+.member-close-conference{border:1px solid #c9d9c5;background:#edf4e9;color:#075334;border-radius:10px;padding:9px 12px;font-size:11px;font-weight:800;cursor:pointer}
+.member-close-conference:hover{background:#dfeedd}
+@media(max-width:390px){
+ .member-metrics-simple{gap:5px!important}
+ .member-metrics-simple .bolao-metric{padding:12px 4px!important}
+ .member-metrics-simple .bolao-metric strong{font-size:13px!important}
+ .member-metrics-simple .bolao-metric span{font-size:9px!important}
+}
+
+/* Mensagem de boas-vindas na entrada do portal. */
+.welcome-message{margin:12px 0 15px;padding:13px 14px;text-align:center;border:1px solid #e1d39e;border-radius:13px;background:linear-gradient(135deg,#f8f4e5,#edf5e9);display:flex;flex-direction:column;align-items:center;gap:4px}
+.welcome-intro{font-size:10px;font-weight:800;letter-spacing:.11em;color:#56705c}
+.welcome-main{font-size:clamp(15px,3.8vw,19px);line-height:1.2;font-weight:900;color:#075334}
+.welcome-edition{font-size:11px;font-weight:800;line-height:1.35;color:#8a6b25}
 </style>
 </head>
 <body><main class="wrap">
@@ -291,7 +314,12 @@ body.admin-view .person-row{padding:13px 15px;border-radius:10px;margin-bottom:7
 <div class="content">
 <div class="eyebrow">🔒 ÁREA EXCLUSIVA DOS COTISTAS</div>
 <h1>PORTAL DOS COTISTAS</h1>
-<p class="sub"><strong class="edition-title">Bolão da Aposentadoria — 5ª edição, Mega da Virada 2026/2027.</strong><br><span>🍀 Este é o ambiente exclusivo dos participantes do bolão.</span></p>
+<div class="welcome-message" role="note" aria-label="Mensagem de boas-vindas">
+  <span class="welcome-intro">SEJA BEM-VINDO AO</span>
+  <strong class="welcome-main">BOLÃO DA APOSENTADORIA</strong>
+  <span class="welcome-edition">5ª EDIÇÃO · MEGA DA VIRADA 2026/2027</span>
+</div>
+<p class="sub"><span>🍀 Este é o ambiente exclusivo dos participantes do bolão.</span></p>
 <div class="participants">🍀 68 PARTICIPANTES</div>
 <form id="accessForm">
 <label for="fullName">COMO FAZER O LOGIN</label>
@@ -340,41 +368,7 @@ body.admin-view .person-row{padding:13px 15px;border-radius:10px;margin-bottom:7
 </section>
 
 <section class="member-page hidden" id="memberPage" aria-label="Área do cotista após o login">
-  <div class="member-welcome"><div class="member-welcome-text">🍀 ACESSO LIBERADO <span id="memberName"></span></div><button id="memberReturnPortal" class="secondary member-return" type="button">← Voltar ao portal</button></div>
-  <section class="bolao-info" aria-label="Informações gerais do bolão">
-  <div class="bolao-info-head">
-    <div class="info-kicker">🍀 BOLÃO DA APOSENTADORIA</div>
-    <h2>5ª EDIÇÃO</h2>
-    <p>MEGA DA VIRADA 2026/2027</p>
-    <p class="member-head-subtitle">68 COTAS PARTICIPANTES</p>
-  </div>
-  <div class="bolao-info-body">
-    <h3>NOSSO BOLÃO</h3>
-    <div class="bolao-metrics member-metrics-simple">
-      <div class="bolao-metric"><strong>68</strong><span>Cotas participantes</span></div>
-    </div>
-    <div class="bolao-date">
-      <div class="date-label">🗓️ DATA DO SORTEIO</div>
-      <strong>01/01/2027 · 11h</strong>
-      <small>Horário de Brasília</small>
-    </div>
-    <div class="bolao-thanks">
-      <strong>🍀 Que a sorte esteja com cada participante!</strong>
-      <span>Obrigado a todos pela confiança e participação!</span>
-    </div>
-    <div class="member-game-actions">
-      <a class="member-game-open" href="./relacao-jogos.pdf" target="_blank" rel="noopener">
-        📋 VERIFICAR / ABRIR JOGOS
-        <small>Consultar a relação completa de jogos</small>
-      </a>
-      <a class="member-game-download" href="./relacao-jogos.pdf" download="Relacao-de-Jogos-Bolao-da-Aposentadoria.pdf">
-        ⬇️ BAIXAR JOGOS NO DISPOSITIVO
-        <small>Salvar o arquivo PDF no seu aparelho</small>
-      </a>
-    </div>
-  </div>
-
-</section>
+  <div class="member-welcome"><div class="member-welcome-text">🍀 ACESSO LIBERADO <span id="memberName"></span></div>
 
 <div class="member-conference-launch">
   <button type="button" id="toggleMemberConference" class="member-conference-toggle" aria-expanded="false" aria-controls="memberCheckPanel">
@@ -384,7 +378,10 @@ body.admin-view .person-row{padding:13px 15px;border-radius:10px;margin-bottom:7
   </button>
 </div>
 <section class="check-panel member-check-panel" id="memberCheckPanel" aria-label="Conferência dos 680 jogos" hidden>
-  <h3>🎯 Conferência dos jogos</h3>
+  <div class="member-check-heading">
+    <h3>🎯 Conferência dos jogos</h3>
+    <button type="button" id="closeMemberConference" class="member-close-conference">Fechar conferência ×</button>
+  </div>
   <p class="small">Informe as seis dezenas sorteadas e confira os resultados dos 680 jogos do bolão.</p>
   <div class="draw-grid" id="memberDrawInputs">
     <input type="number" min="1" max="60" inputmode="numeric" aria-label="Dezena sorteada 1" placeholder="01">
@@ -418,7 +415,45 @@ body.admin-view .person-row{padding:13px 15px;border-radius:10px;margin-bottom:7
       <tbody id="memberCheckRows"><tr><td colspan="3">Aguardando a conferência.</td></tr></tbody>
     </table>
   </div>
+</section><button id="memberReturnPortal" class="secondary member-return" type="button">← Voltar ao portal</button></div>
+  <section class="bolao-info" aria-label="Informações gerais do bolão">
+  <div class="bolao-info-head">
+    <div class="info-kicker">🍀 BOLÃO DA APOSENTADORIA</div>
+    <h2>5ª EDIÇÃO</h2>
+    <p>MEGA DA VIRADA 2026/2027</p>
+    <p class="member-head-subtitle">68 COTAS PARTICIPANTES</p>
+  </div>
+  <div class="bolao-info-body">
+    <h3>NOSSO BOLÃO</h3>
+    <div class="bolao-metrics member-metrics-simple">
+      <div class="bolao-metric"><strong>68</strong><span>Cotas</span></div>
+      <div class="bolao-metric"><strong>680</strong><span>Jogos registrados</span></div>
+      <div class="bolao-metric"><strong>R$ 4.080,00</strong><span>Valor arrecadado</span></div>
+    </div>
+    <div class="bolao-date">
+      <div class="date-label">🗓️ DATA DO SORTEIO</div>
+      <strong>01/01/2027 · 11h</strong>
+      <small>Horário de Brasília</small>
+    </div>
+    <div class="bolao-thanks">
+      <strong>🍀 Que a sorte esteja com cada participante!</strong>
+      <span>Obrigado a todos pela confiança e participação!</span>
+    </div>
+    <div class="member-game-actions">
+      <a class="member-game-open" href="./relacao-jogos.pdf" target="_blank" rel="noopener">
+        📋 VERIFICAR / ABRIR JOGOS
+        <small>Consultar a relação completa de jogos em PDF</small>
+      </a>
+      <a class="member-game-download" href="./relacao-jogos.pdf" download="Relacao-de-Jogos-Bolao-da-Aposentadoria.pdf">
+        ⬇️ BAIXAR JOGOS NO DISPOSITIVO
+        <small>Salvar o arquivo PDF no seu aparelho</small>
+      </a>
+    </div>
+  </div>
+
 </section>
+
+
 
 <p class="foot">🍀 Boa sorte a todos! Que a Mega da Virada traga grandes realizações e muitas comemorações!<br><br>ORGANIZAÇÃO: NEW CRISTIAN</p>
 </main>
@@ -725,6 +760,12 @@ document.getElementById('showPeopleSection').addEventListener('click',()=>{
    panel.hidden=!opening;
    btn.setAttribute('aria-expanded',String(opening));
    if(opening) panel.scrollIntoView({behavior:'smooth',block:'start'});
+ });
+ const closeBtn=document.getElementById('closeMemberConference');
+ if(closeBtn) closeBtn.addEventListener('click',()=>{
+   panel.hidden=true;
+   btn.setAttribute('aria-expanded','false');
+   btn.scrollIntoView({behavior:'smooth',block:'center'});
  });
 })();
 
