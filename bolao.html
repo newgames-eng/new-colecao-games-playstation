@@ -359,6 +359,18 @@ body.admin-view .person-row{padding:13px 15px;border-radius:10px;margin-bottom:7
  box-shadow:0 3px 9px #76501c16;
 }
 .admin-clear-conference:active{transform:translateY(1px)}
+ .game-lookup{margin-top:24px;padding:16px;border:1px solid #d9c88b;border-radius:14px;background:#fffdf6}.game-lookup h3{margin:0 0 6px;color:#155b3d}.game-lookup-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:12px 0}.game-lookup-controls input{min-width:0;margin:0}.game-lookup-controls button{white-space:nowrap;margin:0;padding:0 18px}.lookup-table{min-height:90px;max-height:220px;margin-top:10px}.game-lookup .small{margin-top:7px}@media(max-width:600px){.game-lookup-controls{grid-template-columns:minmax(0,1fr) auto}.game-lookup-controls button{padding:0 12px;font-size:12px}}
+
+/* Destaque visual das dezenas na conferência */
+.drawn-hit{color:#07843f!important;font-weight:800!important;background:#e4f5e9;border-radius:5px;padding:2px 4px}
+.drawn-miss{color:#c62828!important;font-weight:700!important;background:#fdeaea;border-radius:5px;padding:2px 4px}
+.check-game-number{font-weight:900!important;color:#124f32}
+
+.check-controls.game-search-unified{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.check-controls.game-search-unified input{min-width:0}
+.check-controls.game-search-unified button{white-space:nowrap;padding:12px 16px}
+.check-controls.game-search-unified select{grid-column:1/-1;width:100%}
+@media(max-width:520px){.check-controls.game-search-unified{grid-template-columns:minmax(0,1fr) auto}.check-controls.game-search-unified button{padding:11px 12px;font-size:12px}}
 </style>
 </head>
 <body><main class="wrap">
@@ -409,7 +421,7 @@ body.admin-view .person-row{padding:13px 15px;border-radius:10px;margin-bottom:7
 <div class="check-message" id="drawMessage" role="status" aria-live="polite"></div>
 <div class="check-award-message" id="awardMessage" role="status" aria-live="polite"></div>
 <div class="check-summary" id="checkSummary"><button type="button" class="check-stat prize" data-check-filter="4" aria-label="Mostrar jogos com quadra"><strong id="stat4">—</strong><span>QUADRAS</span></button><button type="button" class="check-stat prize" data-check-filter="5" aria-label="Mostrar jogos com quina"><strong id="stat5">—</strong><span>QUINAS</span></button><button type="button" class="check-stat prize" data-check-filter="6" aria-label="Mostrar jogos com sena"><strong id="stat6">—</strong><span>SENAS</span></button></div>
-<div class="check-controls"><input id="gameSearch" type="search" placeholder="Buscar jogo, bilhete ou dezena..."><select id="gameFilter"><option value="all">Todos os jogos</option><option value="prizes">Somente jogos premiados</option><option value="6">Sena (6 acertos)</option><option value="5">Quina (5 acertos)</option><option value="4">Quadra (4 acertos)</option></select></div>
+<div class="check-controls game-search-unified"><input id="gameSearch" type="search" inputmode="numeric" placeholder="Número do jogo. Ex.: 013" aria-label="Pesquisar número do jogo"><button type="button" id="gameSearchButton" class="primary">🔎 Pesquisar</button><select id="gameFilter" aria-label="Filtrar resultados da conferência"><option value="all">Todos os jogos</option><option value="prizes">Somente jogos premiados</option><option value="6">Sena (6 acertos)</option><option value="5">Quina (5 acertos)</option><option value="4">Quadra (4 acertos)</option></select></div>
 <div class="small" id="checkResultCount">Digite as seis dezenas para iniciar a conferência.</div>
 <div class="check-table-wrap"><table class="check-table"><thead><tr><th>Jogo</th><th>Bilhete</th><th>Dezenas</th></tr></thead><tbody id="checkRows"><tr><td colspan="3">Aguardando a conferência.</td></tr></tbody></table></div>
 </section>
@@ -453,9 +465,10 @@ body.admin-view .person-row{padding:13px 15px;border-radius:10px;margin-bottom:7
     <button type="button" class="check-stat prize" data-member-filter="5"><strong id="memberStat5">—</strong><span>QUINAS</span></button>
     <button type="button" class="check-stat prize" data-member-filter="6"><strong id="memberStat6">—</strong><span>SENAS</span></button>
   </div>
-  <div class="check-controls">
-    <input id="memberGameSearch" type="search" placeholder="Buscar jogo, bilhete ou dezena...">
-    <select id="memberGameFilter">
+  <div class="check-controls game-search-unified">
+    <input id="memberGameSearch" type="search" inputmode="numeric" placeholder="Número do jogo. Ex.: 013" aria-label="Pesquisar número do jogo">
+    <button type="button" id="memberGameSearchButton" class="primary">🔎 Pesquisar</button>
+    <select id="memberGameFilter" aria-label="Filtrar resultados da conferência">
       <option value="prizes">Somente jogos premiados</option>
       <option value="4">Quadra (4 acertos)</option>
       <option value="5">Quina (5 acertos)</option>
@@ -469,7 +482,7 @@ body.admin-view .person-row{padding:13px 15px;border-radius:10px;margin-bottom:7
       <tbody id="memberCheckRows"><tr><td colspan="3">Aguardando a conferência.</td></tr></tbody>
     </table>
   </div>
-</section><button id="memberReturnPortal" class="secondary member-return" type="button">← Voltar ao portal</button>
+  </section><button id="memberReturnPortal" class="secondary member-return" type="button">← Voltar ao portal</button>
   <section class="bolao-info" aria-label="Informações gerais do bolão">
   <div class="bolao-info-head">
     <div class="info-kicker">🍀 BOLÃO DA APOSENTADORIA</div>
@@ -769,7 +782,7 @@ function renderConferencia(){
  });
  rows.sort((a,b)=>b.acertos-a.acertos||a.n-b.n);
  document.getElementById('checkResultCount').textContent=rows.length+' jogo(s) exibido(s) de '+resultadosConferencia.length+' conferidos.';
- tbody.innerHTML=rows.length?rows.map(g=>`<tr class="${g.acertos>=4?'check-winning-row':''}"><td><strong>#${g.n}</strong></td><td>${escaparHtml(g.bilhete)} ${g.letra?'/ '+escaparHtml(g.letra):''}</td><td>${g.nums.map(n=>String(n).padStart(2,'0')).join(' · ')}</td></tr>`).join(''):'<tr><td colspan="3">Nenhum jogo encontrado com esse filtro.</td></tr>';
+ tbody.innerHTML=rows.length?rows.map(g=>`<tr class="${g.acertos>=4?'check-winning-row':''}"><td><strong class="check-game-number">#${String(g.n).padStart(3,'0')}</strong></td><td>${escaparHtml(g.bilhete)} ${g.letra?'/ '+escaparHtml(g.letra):''}</td><td>${g.nums.map(n=>`<span class="${g.hitNums.includes(n)?'drawn-hit':'drawn-miss'}">${String(n).padStart(2,'0')}</span>`).join(' · ')}</td></tr>`).join(''):'<tr><td colspan="3">Nenhum jogo encontrado com esse filtro.</td></tr>';
 }
 document.getElementById('runConference').addEventListener('click',executarConferencia);
 
@@ -801,14 +814,26 @@ document.querySelectorAll('[data-check-filter]').forEach(card=>card.addEventList
 }));
 drawFields.forEach(field=>field.addEventListener('input',()=>{
  if(field.value.length>2)field.value=field.value.slice(0,2);
- resultadosConferencia=null;
- document.getElementById('awardMessage').classList.remove('show');
+ // Mantém a consulta pelo número do jogo visível enquanto as dezenas são digitadas.
+ // O resultado da consulta só é substituído quando o usuário clica em "Conferir jogos".
  document.getElementById('drawMessage').textContent='';
- document.getElementById('checkResultCount').textContent='Clique em “Conferir jogos” para iniciar.';
- document.getElementById('checkRows').innerHTML='<tr><td colspan="3">Aguardando a conferência.</td></tr>';
- for(let q=4;q<=6;q++)document.getElementById('stat'+q).textContent='—';
 }));
-document.getElementById('gameSearch').addEventListener('input',renderConferencia);
+function pesquisarJogoAdmin(){
+ const raw=document.getElementById('gameSearch').value.trim();
+ const n=Number(raw);
+ const body=document.getElementById('checkRows');
+ if(!/^\d{1,3}$/.test(raw)||!Number.isInteger(n)||n<1||n>700){
+   document.getElementById('checkResultCount').textContent='Digite um número de jogo entre 001 e 700.';
+   body.innerHTML='<tr><td colspan="3">Informe um número válido, de 001 a 700.</td></tr>';return;
+ }
+ const g=JOGOS_BOLAO.find(x=>x.n===n);
+ document.getElementById('gameFilter').value='all';
+ document.querySelectorAll('[data-check-filter]').forEach(x=>x.classList.remove('active'));
+ document.getElementById('checkResultCount').textContent=g?'Jogo '+String(g.n).padStart(3,'0')+' localizado na listagem oficial dos 700 jogos.':'Jogo não encontrado.';
+ body.innerHTML=g?`<tr><td><strong class="check-game-number">#${String(g.n).padStart(3,'0')}</strong></td><td>${escaparHtml(g.bilhete)} ${g.letra?'/ '+escaparHtml(g.letra):''}</td><td>${g.nums.map(x=>String(x).padStart(2,'0')).join(' · ')}</td></tr>`:'<tr><td colspan="3">Jogo não encontrado na listagem oficial.</td></tr>';
+}
+document.getElementById('gameSearchButton').addEventListener('click',pesquisarJogoAdmin);
+document.getElementById('gameSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();pesquisarJogoAdmin();}});
 document.getElementById('gameFilter').addEventListener('change',()=>{
  const value=document.getElementById('gameFilter').value;
  document.querySelectorAll('[data-check-filter]').forEach(item=>item.classList.toggle('active',item.dataset.checkFilter===value));
@@ -849,7 +874,7 @@ document.getElementById('showPeopleSection').addEventListener('click',()=>{
    });
    rows.sort((a,b)=>b.acertos-a.acertos||a.n-b.n);
    $('memberCheckResultCount').textContent=rows.length+' jogo(s) premiado(s) exibido(s) de '+results.length+' conferidos.';
-   body.innerHTML=rows.length?rows.map(g=>`<tr class="${g.acertos>=4?'check-winning-row':''}"><td><strong>#${g.n}</strong></td><td>${escaparHtml(g.bilhete)} ${g.letra?'/ '+escaparHtml(g.letra):''}</td><td>${g.nums.map(n=>String(n).padStart(2,'0')).join(' · ')}</td></tr>`).join(''):'<tr><td colspan="3">Nenhum jogo premiado encontrado.</td></tr>';
+   body.innerHTML=rows.length?rows.map(g=>`<tr class="${g.acertos>=4?'check-winning-row':''}"><td><strong class="check-game-number">#${String(g.n).padStart(3,'0')}</strong></td><td>${escaparHtml(g.bilhete)} ${g.letra?'/ '+escaparHtml(g.letra):''}</td><td>${g.nums.map(n=>`<span class="${g.hitNums.includes(n)?'drawn-hit':'drawn-miss'}">${String(n).padStart(2,'0')}</span>`).join(' · ')}</td></tr>`).join(''):'<tr><td colspan="3">Nenhum jogo premiado encontrado.</td></tr>';
  }
  $('memberRunConference').addEventListener('click',()=>{
    const raw=fields.map(f=>f.value.trim());
@@ -875,7 +900,9 @@ document.getElementById('showPeopleSection').addEventListener('click',()=>{
  });
  fields.forEach(f=>f.addEventListener('input',()=>{
    if(f.value.length>2)f.value=f.value.slice(0,2);
-   resetMemberResults();
+   // Não apaga a consulta individual durante a digitação das dezenas.
+   // A tabela será atualizada somente ao clicar em "Conferir jogos".
+   $('memberDrawMessage').textContent='';
  }));
  $('memberClearConference').addEventListener('click',()=>{
    fields.forEach(f=>f.value='');
@@ -886,7 +913,19 @@ document.getElementById('showPeopleSection').addEventListener('click',()=>{
    $('memberCheckResultCount').textContent='Conferência limpa. Informe seis dezenas para começar novamente.';
    fields[0].focus();
  });
- $('memberGameSearch').addEventListener('input',renderMemberResults);
+ function pesquisarJogoCotista(){
+   const raw=$('memberGameSearch').value.trim(),n=Number(raw),body=$('memberCheckRows');
+   if(!/^\d{1,3}$/.test(raw)||!Number.isInteger(n)||n<1||n>700){
+     $('memberCheckResultCount').textContent='Digite um número de jogo entre 001 e 700.';
+     body.innerHTML='<tr><td colspan="3">Informe um número válido, de 001 a 700.</td></tr>';return;
+   }
+   const g=JOGOS_BOLAO.find(x=>x.n===n);
+   $('memberGameFilter').value='prizes';
+   $('memberCheckResultCount').textContent=g?'Jogo '+String(g.n).padStart(3,'0')+' localizado na listagem oficial dos 700 jogos.':'Jogo não encontrado.';
+   body.innerHTML=g?`<tr><td><strong class="check-game-number">#${String(g.n).padStart(3,'0')}</strong></td><td>${escaparHtml(g.bilhete)} ${g.letra?'/ '+escaparHtml(g.letra):''}</td><td>${g.nums.map(x=>String(x).padStart(2,'0')).join(' · ')}</td></tr>`:'<tr><td colspan="3">Jogo não encontrado na listagem oficial.</td></tr>';
+ }
+ $('memberGameSearchButton').addEventListener('click',pesquisarJogoCotista);
+ $('memberGameSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();pesquisarJogoCotista();}});
  $('memberGameFilter').addEventListener('change',()=>{
    const v=$('memberGameFilter').value;
    document.querySelectorAll('[data-member-filter]').forEach(el=>el.classList.toggle('active',el.dataset.memberFilter===v));
