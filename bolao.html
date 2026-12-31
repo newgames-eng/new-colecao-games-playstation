@@ -52,7 +52,7 @@ input::placeholder{color:#9aa99b;font-size:12px}button{width:100%;border:1px sol
 
 .member-page{width:min(100%,540px);margin:0 auto}
 .member-welcome{margin:14px auto 12px;text-align:center;color:#f1d78b;font-size:12px;font-weight:850;letter-spacing:.07em}
-.member-welcome span{display:block;width:fit-content;max-width:100%;box-sizing:border-box;margin:9px auto 0;padding:12px 18px;border:1px solid #d9c477;border-radius:13px;background:linear-gradient(135deg,#0b5834,#087a42);color:#fff;font-size:clamp(17px,4.5vw,22px);font-weight:950;letter-spacing:.035em;text-shadow:0 2px 5px #001b1055;box-shadow:0 7px 18px #001b1033}
+.member-name-card{display:block;width:100%;max-width:100%;box-sizing:border-box;margin:9px auto 0;padding:7px 7px 9px;border:1px solid #d9c477;border-radius:13px;background:linear-gradient(135deg,#0b5834,#087a42);color:#fff;box-shadow:0 7px 18px #001b1033;text-align:center}
 .game-actions{display:grid;gap:10px;width:min(100%,500px);margin:14px auto 0}
 .game-actions a,.game-actions button{display:block;width:100%;box-sizing:border-box;text-align:center;text-decoration:none;border-radius:12px;padding:15px 12px;font-size:13px;font-weight:850;letter-spacing:.02em}
 .game-open{background:linear-gradient(100deg,#07552f,#0c8745);color:#fff!important;border:1px solid #d5bd68;box-shadow:0 6px 16px #001b102b}
@@ -328,10 +328,13 @@ body.admin-view .person-row{padding:13px 15px;border-radius:10px;margin-bottom:7
  .member-close-conference{white-space:nowrap}
 }
 
+/* Identificação da participação do cotista. */
+.member-quota-info{display:block;margin:2px auto 0;padding:0 4px 1px;color:#e7d6a5;font-size:clamp(11px,2.8vw,14px);font-weight:650;letter-spacing:.01em;line-height:1.35;text-align:center}
+
 /* Ajustes finais mobile: nome em uma linha, data compacta e botão para limpar a conferência. */
 .member-welcome span#memberName{
   display:block;width:100%;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:clip;
-  font-size:clamp(10px,3.25vw,18px);letter-spacing:0;padding:12px 7px;line-height:1.25;
+  font-size:clamp(10px,3.25vw,18px);letter-spacing:0;padding:5px 0 2px;line-height:1.25;
 }
 .bolao-date{padding:14px 16px!important}
 .bolao-date .date-label{font-size:12px!important}
@@ -418,7 +421,7 @@ body.admin-view .person-row{padding:13px 15px;border-radius:10px;margin-bottom:7
 </section>
 
 <section class="member-page hidden" id="memberPage" aria-label="Área do cotista após o login">
-  <div class="member-welcome"><div class="member-welcome-text">🍀 ACESSO LIBERADO <span id="memberName"></span></div></div>
+  <div class="member-welcome"><div class="member-welcome-text">🍀 ACESSO LIBERADO <div class="member-name-card"><span id="memberName"></span><small id="memberQuotaInfo" class="member-quota-info">Você participa com 01 cota no bolão.</small></div></div></div>
 
 <div class="member-conference-launch">
   <button type="button" id="toggleMemberConference" class="member-conference-toggle" aria-expanded="false" aria-controls="memberCheckPanel">
@@ -557,7 +560,7 @@ const PARTICIPANTES_INICIAIS = [
 "MARLENE PEREIRA DE JESUS",
 "MARTA ALVES PORTO",
 "NEW CRISTIAN TEIXEIRA DA SILVA",
-"NEW CRISTIAN TEIXEIRA DA SILVA",
+"RENATA SOUZA PEREIRA",
 "PASCOAL F CAVALCANTE",
 "PAULA DO N DE OLIVEIRA MAGALHÃES",
 "PEDRO HENRIQUE MONTENEGRO ROCHA",
@@ -619,6 +622,7 @@ form.addEventListener("submit",e=>{
     message.className="notice ok";
     message.textContent="Acesso autorizado.";
     document.querySelector("#memberName").textContent=participante;
+    document.querySelector("#memberQuotaInfo").textContent="Você participa com 01 cota no bolão.";
     document.querySelector("#loginCard").classList.add("hidden");
     document.querySelector("#memberPage").classList.remove("hidden");
     document.body.classList.add("member-view");
