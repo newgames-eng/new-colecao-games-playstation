@@ -306,6 +306,27 @@ body.admin-view .person-row{padding:13px 15px;border-radius:10px;margin-bottom:7
 .welcome-intro{font-size:10px;font-weight:800;letter-spacing:.11em;color:#56705c}
 .welcome-main{font-size:clamp(15px,3.8vw,19px);line-height:1.2;font-weight:900;color:#075334}
 .welcome-edition{font-size:11px;font-weight:800;line-height:1.35;color:#8a6b25}
+
+/* Correção mobile: os ícones e textos da conferência não herdam o estilo do nome do cotista. */
+.member-conference-launch,.member-check-panel{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+.member-conference-toggle{width:100%;min-width:0;box-sizing:border-box;flex-wrap:nowrap}
+.member-conference-toggle .member-conference-icon,
+.member-conference-toggle .member-conference-chevron{display:inline-flex;width:auto;max-width:none;flex:0 0 auto;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:inherit;box-shadow:none;font-size:inherit;line-height:1.2;overflow:visible;overflow-wrap:normal;text-shadow:none}
+.member-conference-toggle .member-conference-icon{font-size:25px}
+.member-conference-toggle .member-conference-chevron{font-size:22px}
+.member-conference-copy{width:auto;max-width:100%;overflow-wrap:anywhere}
+.member-conference-copy strong,.member-conference-copy small{display:block;width:auto;max-width:100%;margin:0;padding:0;border:0;background:transparent;box-shadow:none;overflow-wrap:anywhere}
+.member-check-panel{overflow:hidden}
+.member-check-panel .draw-grid,.member-check-panel .check-summary,.member-check-panel .check-controls{width:100%;max-width:100%;box-sizing:border-box}
+.member-check-panel .check-table-wrap{width:100%;max-width:100%;overflow-x:auto}
+@media(max-width:600px){
+ .member-conference-toggle{gap:9px;padding:14px 12px}
+ .member-conference-copy strong{font-size:12px}
+ .member-conference-copy small{font-size:10px}
+ .member-check-panel{padding:14px}
+ .member-check-heading{align-items:flex-start}
+ .member-close-conference{white-space:nowrap}
+}
 </style>
 </head>
 <body><main class="wrap">
@@ -368,7 +389,7 @@ body.admin-view .person-row{padding:13px 15px;border-radius:10px;margin-bottom:7
 </section>
 
 <section class="member-page hidden" id="memberPage" aria-label="Área do cotista após o login">
-  <div class="member-welcome"><div class="member-welcome-text">🍀 ACESSO LIBERADO <span id="memberName"></span></div>
+  <div class="member-welcome"><div class="member-welcome-text">🍀 ACESSO LIBERADO <span id="memberName"></span></div></div>
 
 <div class="member-conference-launch">
   <button type="button" id="toggleMemberConference" class="member-conference-toggle" aria-expanded="false" aria-controls="memberCheckPanel">
@@ -415,7 +436,7 @@ body.admin-view .person-row{padding:13px 15px;border-radius:10px;margin-bottom:7
       <tbody id="memberCheckRows"><tr><td colspan="3">Aguardando a conferência.</td></tr></tbody>
     </table>
   </div>
-</section><button id="memberReturnPortal" class="secondary member-return" type="button">← Voltar ao portal</button></div>
+</section><button id="memberReturnPortal" class="secondary member-return" type="button">← Voltar ao portal</button>
   <section class="bolao-info" aria-label="Informações gerais do bolão">
   <div class="bolao-info-head">
     <div class="info-kicker">🍀 BOLÃO DA APOSENTADORIA</div>
